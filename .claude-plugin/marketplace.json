@@ -1,0 +1,14 @@
+{
+  "name": "kyem",
+  "owner": {
+    "name": "kYem"
+  },
+  "description": "kYem's agent skills",
+  "plugins": [
+    {
+      "name": "kyem-skills",
+      "source": "./",
+      "description": "kYem's agent skills"
+    }
+  ]
+}
