@@ -1,6 +1,6 @@
 ---
 name: code-review-loop
-description: Use when the user wants the current changes reviewed and fixed repeatedly until a review pass finds nothing left — e.g. the /code-review-loop command, "review and fix until clean", "keep reviewing until no findings", "code review until nothing left". Keywords: review loop, until clean, until nothing left, --fix, iterate, no findings remaining.
+description: "Use when the user wants the current changes reviewed and fixed repeatedly until a review pass finds nothing left — e.g. the /code-review-loop command, \"review and fix until clean\", \"keep reviewing until no findings\", \"code review until nothing left\". Keywords: review loop, until clean, until nothing left, --fix, iterate, no findings remaining."
 user-invocable: true
 ---
 
