@@ -4,9 +4,12 @@
     "name": "kYem"
   },
   "description": "kYem's agent skills",
+  "renames": {
+    "kyem-skills": "kyem"
+  },
   "plugins": [
     {
-      "name": "kyem-skills",
+      "name": "kyem",
       "source": "./",
       "description": "kYem's agent skills"
     }
