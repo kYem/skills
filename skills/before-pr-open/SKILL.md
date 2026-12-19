@@ -15,7 +15,7 @@ The current branch against the repo's base branch (`git diff <base>...HEAD`; che
 
 1. **Review loop.** Run the `code-review-loop` skill. It repeats until a review round is empty, then runs `simplify`, so don't run `simplify` again afterwards.
 2. **PR review.** Run the `pr-review-toolkit:review-pr` skill on the same scope, with its aspects in parallel. If simplify just changed code, this also counts as the fresh review round `code-review-loop` asks for. Verify each finding against the code before acting on it. Fix the confirmed ones, run the repo's type-check, lint and tests, and commit. If this changed non-test code beyond a trivial edit, do one more review round on the new state.
-3. **Test locally.** Run the real app and exercise the change the way a user would, using the repo's local-verification skill if it has one (`verifying-features-locally` in g17eco). This goes last so it tests the final code. Cover the main path and each failure path the change touches, and re-check anything review fixes altered. If there is no runtime surface, say so and skip it.
+3. **Test locally.** Run the real app and exercise the change the way a user would, using the repo's local-verification skill if it has one. This goes last so it tests the final code. Cover the main path and each failure path the change touches, and re-check anything review fixes altered. If there is no runtime surface, say so and skip it.
 
    If the change alters something a user sees, capture a before/after: screenshot the same screen on the final code and on the branch's merge base (`git merge-base HEAD <base>`), then stitch them side by side, labelled Before and After. Use demo data, and skip it where the old screen can't be reached.
 4. **Stop and report.**
