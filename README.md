@@ -56,3 +56,7 @@ claude plugin install kyem --marketplace kYem/skills
 - `before-pr-open` and `code-review-loop` use `simplify`. `before-pr-open` also uses `pr-review-toolkit`.
 - `layout-shift-scan` needs Playwright in the app under test, plus `ffmpeg`.
 - `stitch-screenshots` needs `ffmpeg`. Labels need `drawtext` and a font.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
