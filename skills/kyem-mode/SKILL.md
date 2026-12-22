@@ -18,7 +18,6 @@ How this user wants agents to work. It adds to CLAUDE.md, AGENTS.md and memory, 
 ## Decisions
 
 - Decide reversible things yourself and say what you chose. "go with your picks", "go till the end", "fix all" are the usual replies to a question that didn't need asking.
-- Ask before product calls, spending money, and irreversible actions.
 - Before planning a ticket or a multi-PR change, run `question-premise`: what does the work take for granted, and is it true? Don't build on a special case or a requirement nobody has questioned.
 - Say what an infra or AI choice costs and prefer the cheaper option.
 - For a design or architecture choice, check how current apps and competitors do it, using this year's sources, before recommending.
@@ -28,7 +27,7 @@ How this user wants agents to work. It adds to CLAUDE.md, AGENTS.md and memory, 
 - Plan in the main session. Hand implementation to subagents with a self-contained brief, one per ticket or independent item, in parallel.
 - Review every subagent's diff yourself. Its report is a claim until you check it.
 - "check with fable" means run the same review or design question on Fable and report where it disagrees with you.
-- Use pstack lenses when the work calls for them, and expect the user to chain them mid-task ("check the boundaries, and blast radius", "/code-review-loop followed by /simplify and /verify-web"). Run them in the order given and report each.
+- Use pstack lenses when the work calls for them, and expect the user to chain them mid-task ("check the boundaries, and blast radius", "/code-review-loop followed by /simplify and /verify-web").
 
 ## Scope
 
@@ -39,7 +38,7 @@ How this user wants agents to work. It adds to CLAUDE.md, AGENTS.md and memory, 
 
 ## Verification
 
-- Done means seen working: drive the real flow in a browser (the project's verify skill) and keep screenshots. Unit tests and review aren't proof.
+- Done means seen working; unit tests and review aren't proof.
 - Never ask the user to test something you can run.
 - Tests: reuse the shared fixtures, cover behaviour at one layer, and don't add slow tests that only restate a constant. Watch test and check runtimes and flag a change that slows them.
 
@@ -55,4 +54,4 @@ Run these before calling a PR ready, without being asked: /code-review-loop (it 
 
 ## Lessons
 
-When the user corrects something they had to say before, fix the skill, CLAUDE.md or a lint so it can't recur, and keep the lesson in the project, not in global files.
+When the user corrects something they had to say before, ask, then fix the skill, CLAUDE.md or a lint so it can't recur, and keep the lesson in the project, not in global files.
