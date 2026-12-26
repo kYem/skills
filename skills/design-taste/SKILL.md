@@ -35,6 +35,18 @@ What the two sides look like:
 - Art below the bar. A hand-drawn vector imitation of a painterly style was refused; find a better source or drop the art.
 - A restyle of the current layout when they asked for a redesign.
 
+## Signed-in screens
+
+These are for app pages, where people come to work. They don't apply to marketing pages, and a project's own design rules win.
+
+- State each fact once per page, and call each concept by the same name everywhere.
+- Badges mark exceptions. The normal state gets none.
+- Drop KPI tiles, counts and timestamps the user can't act on.
+- One filled primary button per view. Never open a modal from a modal.
+- One skeleton, shaped like the final layout. Never flash an empty state while loading.
+- Tabs and filters live in the URL, so a view survives a refresh and can be shared.
+- No eyebrow labels, "01/02" numbering, sparkle icons or colored left borders.
+
 ## How to work
 
 1. **Confirm the screen.** Name the route and who sees it in your first line. "Landing page" has meant the first screen after sign-up, and a whole design was wasted on the wrong one. Ask only if two readings are both plausible.
