@@ -21,7 +21,8 @@ State the resolved scope in one line, then start. Don't ask again.
 1. **Review** — launch review subagents **in parallel, report-only** (they must NOT edit), one per dimension: always general correctness/bugs + error handling; add types if types changed, comments if comments changed, tests if test files changed. If the toolchain provides review agents (e.g. `pr-review-toolkit`), use those; otherwise use general review agents. Scope each to the current diff.
 2. **Verify** — adversarially confirm each finding; drop false positives and anything already handled. Keep only CONFIRMED findings.
    **Premise gate** — tag each confirmed finding with the concept it touches (a rule, a state, a type, a flow: "AI round progress", not a file). Keep the tags across rounds. If a concept drew a confirmed finding in an earlier round too, or two findings in this round, **stop fixing that concept**: write the one assumption all its fixes share, run the `question-premise` skill on it, and bring the result to the user. Fix the round's other findings as usual. The loop resumes on that concept only after the user decides.
-3. **Stop condition** — **zero** confirmed findings this round → go to **Simplify** below. This is the only exit besides the cap.
+   **Impact gate** — a confirmed finding whose fix would add behaviour (a lock, a guard, a wait, a new state, a new request) is a candidate, not a task. Score it with the `change-impact` skill before fixing, and fix it only on a "ship" verdict. Any other verdict holds the finding: it goes in the report with its score for the user's call, and counts as handled in later rounds. A fix that only corrects or removes code skips the gate.
+3. **Stop condition** — **zero** confirmed findings left to fix this round → go to **Simplify** below. This is the only exit besides the cap.
 4. **Fix** — apply the confirmed fixes, following the repo's conventions (its `CLAUDE.md`/`AGENTS.md`, existing patterns, and existing utilities over new local ones).
 5. **Gate** — run the repo's checks: type-check, lint, and tests (find them in `package.json` scripts, a `Makefile`/`justfile`, or the CI config). All green before continuing; if a fix breaks them, that's a finding too — fix it.
 6. **Commit** — commit the round's fixes in the repo's commit style. If the branch already has an open PR, push the commit too (never to the default branch); otherwise don't push. Never merge; that stays an explicit user step.
@@ -29,7 +30,7 @@ State the resolved scope in one line, then start. Don't ask again.
 
 ## Simplify — after the clean pass, at most **2** passes
 1. Run the `simplify` skill on the same scope (it reviews reuse, simplification, efficiency and altitude, and applies the fixes).
-2. Nothing applied → the loop is DONE. Report the clean review and the simplify result, and stop.
+2. Nothing applied → the loop is DONE. Report the clean review, the simplify result and every finding the impact gate held, with its score, and stop.
 3. Something applied → run the **Gate**, **Commit**, then one fresh **Review** round (steps 1–3 above): simplify edits can introduce bugs. If that round finds confirmed issues, fix, gate and commit them, then run simplify once more (second and last pass) and finish with one more review round.
 4. Skip any simplify finding that would change behaviour or reach well outside the diff; note it in the report instead.
 
@@ -42,6 +43,7 @@ The loop ends when a full review round finds **nothing** and the simplify phase 
 |---|---|
 | "I fixed everything I found — it's clean." | You haven't re-reviewed. Fixes cause new findings. Run another pass. |
 | "What's left is minor." | Confirmed findings count. Fix them or the pass isn't clean. |
+| "It's confirmed, so fix it." | A fix that adds behaviour has to earn its place. The impact gate scores it first. |
 | "Round 2 found fewer, close enough." | Fewer ≠ zero. Loop until a round is empty. |
 | "Each fix was right, so the design is fine." | Fixes that keep landing on one concept mean its premise is wrong. The premise gate stops them. |
 | "This is dragging on." | That's what the 5-round cap is for — not an early exit. |
