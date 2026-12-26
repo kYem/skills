@@ -44,6 +44,7 @@ claude plugin install kyem --marketplace kYem/skills
 | `before-pr-open` | Review loop, PR review, and a local test, then stop before opening the PR |
 | `code-review-loop` | Review and fix until a fresh pass finds nothing, then simplify |
 | `question-premise` | List what a ticket or plan takes for granted before work starts |
+| `change-impact` | Show a change before and after, score its value against its cost, and say ship, shrink, defer or drop |
 | `researching-open-decisions` | Research a choice with no clear right answer and recommend one |
 | `layout-shift-scan` | Find layout shifts, fix the cause, and prove each fix on video |
 | `stitch-screenshots` | Combine labelled screenshots into one side-by-side image |
