@@ -41,6 +41,7 @@ claude plugin install kyem --marketplace kYem/skills
 
 | Skill | What it does |
 | --- | --- |
+| `app-architecture` | Set up a new web app, or audit one, so it avoids mistakes that are expensive to undo later |
 | `before-pr-open` | Review loop, PR review, and a local test, then stop before opening the PR |
 | `code-review-loop` | Review and fix until a fresh pass finds nothing, then simplify |
 | `question-premise` | List what a ticket or plan takes for granted before work starts |
