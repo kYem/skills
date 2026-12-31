@@ -42,8 +42,8 @@ describe("conventions", () => {
   it("still recognises what it bans", () => {
     expect("export async function GET() {}").toMatch(UNWRAPPED_HANDLER);
     expect("export const POST = async () => {}").toMatch(UNWRAPPED_HANDLER);
-    expect("export const GET = orgRoute({})").not.toMatch(UNWRAPPED_HANDLER);
-    expect('vi.mock("@/features/jobs/data")').toMatch(INTERNAL_MOCK);
-    expect('import { x } from "@/features/jobs/data"').toMatch(FEATURE_IMPORT);
+    expect("export const GET = userRoute({})").not.toMatch(UNWRAPPED_HANDLER);
+    expect('vi.mock("@/features/orders/data")').toMatch(INTERNAL_MOCK);
+    expect('import { x } from "@/features/orders/data"').toMatch(FEATURE_IMPORT);
   });
 });

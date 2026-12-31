@@ -1,4 +1,4 @@
-// Every handler goes through `route`. Build named wrappers on it (orgRoute, userRoute, publicRoute, cronRoute), each
+// Every handler goes through `route`. Build named wrappers on it (userRoute, adminRoute, publicRoute, cronRoute), each
 // with its own `authenticate`, and add the rate limit here: per IP before authenticating, per user after.
 
 import { DomainError, fail, STATUS_BY_CODE } from "./domain-error.ts";
