@@ -27,6 +27,8 @@ The current branch against the repo's base branch (`git diff <base>...HEAD`; che
 
    Then ask whether to push and open the PR. Don't push or open it unless the user already asked for that.
 
+   On GitHub, once the PR exists, prefer a PR artifact for the verification evidence over images in the body: a Markdown report with the local test table, before/after and any video, published with `gh pr-artifact publish <pr-url> --name "UI walkthrough" --body-file report.md --attach ./before.png --attach ./after.png` (extension `github/gh-pr-artifact`; reference each attachment by relative path; the same `--name` updates it). It shows in the PR's Artifacts tab, tied to the head commit. Fall back to `gh pr edit --attach` if publishing fails.
+
 ## Rules
 
 - A failing step stops the flow: fix it and rerun that step, don't carry on past it.
