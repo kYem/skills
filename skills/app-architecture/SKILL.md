@@ -1,11 +1,11 @@
 ---
 name: app-architecture
-description: "Set up or review the architecture of a full-stack web app so it avoids mistakes that are expensive to undo later: where code lives, how routes, errors, background work, AI calls, permissions and tests are built, and which rules a machine enforces. Use when starting a new project or repo, choosing its folder structure, writing its first AGENTS.md or CLAUDE.md, adding its first API route, background job or AI call, or when the user asks 'is this architecture right', 'audit our architecture', 'what should we set up first' or 'how did we do this last time'. Not for reviewing one diff (use code-review-loop) or visual design (use design-taste)."
+description: "Set up or review the architecture of a full-stack web app so it avoids mistakes that are expensive to undo later: where code lives, how routes, errors, background work, AI calls, permissions and tests are built, and which rules a machine enforces. Use when starting a new project or repo, choosing its folder structure, writing its first AGENTS.md or CLAUDE.md, adding its first API route, background job or AI call, or when the user asks 'is this architecture right', 'audit our architecture' or 'what should we set up first'. Not for reviewing one diff (use code-review-loop) or visual design (use design-taste)."
 ---
 
 # App architecture
 
-These rules come from about 1,000 commits and 250 fixes on one production app: TypeScript, React, Postgres, background jobs, AI calls, several organizations sharing one database. Most of the cost came from adding a boundary late. One week went to 46 refactors and 17 features, and nearly all of it was moving code to where it could have started.
+For web apps with a database, background work and more than one customer. Most of the avoidable cost comes from adding a boundary late: weeks of refactoring go into moving code to where it could have started.
 
 So: **put the few cheap boundaries in on day one, and leave everything else until something needs it.**
 
@@ -48,7 +48,7 @@ Each takes under an hour on an empty repo and days on a full one.
 
 A written rule gets broken, by people and agents alike. When a mistake happens a second time, add a check, using the first of these that can catch it:
 
-1. **A type**, so it doesn't compile. An `AuthorizedOrgId` that only the membership check can create stops a raw ID from the URL reaching a query.
+1. **A type**, so it doesn't compile. An `AuthorizedAccountId` that only the membership check can create stops a raw ID from the URL reaching a query.
 2. **A lint rule**, for a pattern visible in one file. Its message says what to do instead.
 3. **A test that reads the source**, for rules across files: every route wrapped, no import cycles.
 4. **A ratchet**, when old code already breaks the rule. Pin today's count and fail on any change to it, so the count only goes down. See `templates/ratchet.test.ts`.
@@ -63,7 +63,7 @@ These can pay off later and are waste at the start:
 - a separate worker service: run jobs in the web process until they compete with requests
 - an audit log, custom roles, single sign-on, usage billing: wait for a customer or a law that asks
 - an event bus, or one service per domain: a second service earns its place only when it needs another language or runtime
-- a repository layer over the ORM: this app had one, and deleted it for plain query functions
+- a repository layer over the ORM: plain query functions do the same with less code
 - a service class for a route that makes one query: call the query
 
 Before adding one, name who needs it this month. If nobody does, write down what would change that and move on.

@@ -1,6 +1,6 @@
 # Mistakes, and what stops them
 
-Each row comes from a real fix, or from a rule added after a near miss, on one production app. Checks marked "judgment" have no reliable automatic form.
+Common ways a production web app goes wrong, each with a fix. Checks marked "judgment" have no reliable automatic form.
 
 Contents: [Structure](#structure) · [State and writes](#state-and-writes) · [Retries and jobs](#retries-and-jobs) · [Failures](#failures) · [Access](#access) · [API and client](#api-and-client) · [AI calls](#ai-calls) · [Money](#money) · [Personal data](#personal-data) · [Tests](#tests) · [Deploys and settings](#deploys-and-settings)
 
@@ -46,7 +46,7 @@ Contents: [Structure](#structure) · [State and writes](#state-and-writes) · [R
 | Mistake | Instead | Check |
 |---|---|---|
 | A failed AI read returned a blank result, which was cached for that file and charged for | Let the error through; validate before caching or charging | Lint on swallowed errors |
-| Missing data shown as a 0% score or a made-up evaluation | Show that it's missing | Judgment |
+| Missing data shown as a zero or a made-up value | Show that it's missing | Judgment |
 | The client dropped the HTTP status, so refused requests were retried and messages were wrong | One client error type that keeps status and reason | Lint on `new Error` for responses |
 | "Not found" shown while data was still loading | Treat loading, empty and failed as three states | Judgment |
 | A scheduled job failed part-way and still answered 200 | Isolate each step, then answer 500 if any failed | Test |
@@ -57,7 +57,7 @@ Contents: [Structure](#structure) · [State and writes](#state-and-writes) · [R
 | Mistake | Instead | Check |
 |---|---|---|
 | Routes checked that someone was signed in, not that the row was theirs | Load through a helper that takes the verified owner ID | A branded ID type only the guard creates |
-| An ID in the body (template, file, stage) was trusted | Check ownership of every ID, wherever it arrives | Database test with another customer's ID |
+| An ID in the body (a file, a parent record) was trusted | Check ownership of every ID, wherever it arrives | Database test with another customer's ID |
 | "Forbidden" for a real ID and "not found" for a fake one let outsiders probe | The same answer for both | Test comparing the two |
 | The auth library had its own endpoints that skipped the app's rules | List what a library exposes; disable or guard each one | Test on those endpoints |
 | Rate limits trusted a header the client can set | Use the header your host sets, and warn if it's missing | Startup setting |
